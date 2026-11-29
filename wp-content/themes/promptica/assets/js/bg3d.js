@@ -1,4 +1,4 @@
-/* Promptica animated 3D background (Vanta WAVES, local three r134). */
+/* Promptica animated 3D background (Vanta CELLS, local three r134). */
 (function () {
 	'use strict';
 	var root = document.documentElement;
@@ -16,11 +16,11 @@
 			return !! ( window.WebGLRenderingContext && ( c.getContext( 'webgl' ) || c.getContext( 'experimental-webgl' ) ) );
 		} catch ( e ) { return false; }
 	}() );
-	if ( reduce || ! gl || ! cfg.three || ! cfg.waves ) { return; }
+	if ( reduce || ! gl || ! cfg.three || ! cfg.fx ) { return; }
 
 	var palettes = {
-		dark:  { color: 0x2a1f6b, shininess: 45 },
-		light: { color: 0xb9b2ff, shininess: 60 }
+		dark:  { color1: 0x140f38, color2: 0x5b4bdb },
+		light: { color1: 0xffffff, color2: 0xc9c2ff }
 	};
 	var fx = null;
 	var cur = null;
@@ -30,7 +30,7 @@
 		if ( fx ) { fx.destroy(); fx = null; }
 		cur = mode();
 		var p = palettes[ cur ];
-		fx = window.VANTA.WAVES( {
+		fx = window.VANTA.CELLS( {
 			el: layer,
 			THREE: window.THREE,
 			mouseControls: true,
@@ -38,11 +38,10 @@
 			gyroControls: false,
 			minHeight: 200,
 			minWidth: 200,
-			color: p.color,
-			shininess: p.shininess,
-			waveHeight: 18,
-			waveSpeed: 0.7,
-			zoom: 0.9
+			color1: p.color1,
+			color2: p.color2,
+			size: 1.6,
+			speed: 1.0
 		} );
 		root.classList.add( 'bg3d-live' );
 	}
@@ -52,7 +51,7 @@
 		document.body.appendChild( s );
 	}
 	function boot() {
-		load( cfg.three, function () { load( cfg.waves, start ); } );
+		load( cfg.three, function () { load( cfg.fx, start ); } );
 		new MutationObserver( function () { if ( fx && mode() !== cur ) { start(); } } ).observe( root, { attributes: true, attributeFilter: [ 'class' ] } );
 	}
 	if ( 'requestIdleCallback' in window ) { requestIdleCallback( boot, { timeout: 1500 } ); } else { setTimeout( boot, 300 ); }
