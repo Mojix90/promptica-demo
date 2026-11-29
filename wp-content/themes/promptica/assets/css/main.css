@@ -120,3 +120,17 @@ html.dark-mode .comment-form input[type=submit],html.dark-mode .comment-form .su
 html.dark-mode .promptica-hero{background:#26263d;border-color:#3d3b5a}
 html.dark-mode .promptica-hero-out{background:#1f1f33;border-color:#3b3a52}
 html.dark-mode .promptica-hero-run{background:var(--brand)}
+.footer-widgets .widget h2,.footer-widgets .widget h3,.footer-widgets .wp-block-heading{font-size:14px;line-height:1.6;margin:4px 0 15px;color:#fff}
+.footer-widgets .wp-block-group>*{margin-block:0}
+.footer-widgets .widget>*:last-child,.footer-widgets .widget:last-child{margin-bottom:0}
+@media(min-width:801px){.footer-grid:has(>.footer-widgets){grid-template-columns:1.5fr 1fr 1fr 1fr}.footer-grid:has(>.footer-widgets)>.footer-widgets{grid-column:auto}}
+/* 3D animated background */
+html.has-bg3d{background:#f3f1ff}html.has-bg3d.dark-mode{background:#0d0d24}
+html.has-bg3d body{background:transparent}
+#pm-bg3d{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 75% 20%,#d9d4ff 0,transparent 70%),radial-gradient(50% 45% at 15% 80%,#c4bcff 0,transparent 70%),#f3f1ff}
+html.dark-mode #pm-bg3d{background:radial-gradient(60% 50% at 75% 20%,#3b2cb8 0,transparent 70%),radial-gradient(50% 45% at 15% 80%,#2a1f7a 0,transparent 70%),#0d0d24}
+#pm-bg3d canvas{position:absolute!important;inset:0}
+html.has-bg3d .hero-section,html.has-bg3d .testimonials-section,html.has-bg3d.dark-mode .hero-section{background:transparent}
+html.has-bg3d .prompts-section,html.has-bg3d .faq-section{background:color-mix(in srgb,var(--canvas) 55%,transparent)}
+html.has-bg3d .site-header{background:color-mix(in srgb,var(--surface) 78%,transparent)}
+@media (prefers-reduced-motion:reduce){#pm-bg3d canvas{display:none}}
