@@ -1,4 +1,4 @@
-/* Promptica animated 3D background (Vanta FOG, local three r134). */
+/* Promptica animated 3D background (Vanta WAVES, local three r134). */
 (function () {
 	'use strict';
 	var root = document.documentElement;
@@ -16,11 +16,11 @@
 			return !! ( window.WebGLRenderingContext && ( c.getContext( 'webgl' ) || c.getContext( 'experimental-webgl' ) ) );
 		} catch ( e ) { return false; }
 	}() );
-	if ( reduce || ! gl || ! cfg.three || ! cfg.fog ) { return; }
+	if ( reduce || ! gl || ! cfg.three || ! cfg.waves ) { return; }
 
 	var palettes = {
-		dark:  { highlightColor: 0x8b7fff, midtoneColor: 0x3b2cb8, lowlightColor: 0x14143a, baseColor: 0x0d0d24 },
-		light: { highlightColor: 0xffffff, midtoneColor: 0xd9d4ff, lowlightColor: 0x9d93ff, baseColor: 0xf3f1ff }
+		dark:  { color: 0x2a1f6b, shininess: 45 },
+		light: { color: 0xb9b2ff, shininess: 60 }
 	};
 	var fx = null;
 	var cur = null;
@@ -30,7 +30,7 @@
 		if ( fx ) { fx.destroy(); fx = null; }
 		cur = mode();
 		var p = palettes[ cur ];
-		fx = window.VANTA.FOG( {
+		fx = window.VANTA.WAVES( {
 			el: layer,
 			THREE: window.THREE,
 			mouseControls: true,
@@ -38,13 +38,11 @@
 			gyroControls: false,
 			minHeight: 200,
 			minWidth: 200,
-			highlightColor: p.highlightColor,
-			midtoneColor: p.midtoneColor,
-			lowlightColor: p.lowlightColor,
-			baseColor: p.baseColor,
-			blurFactor: 0.6,
-			speed: 1.1,
-			zoom: 1
+			color: p.color,
+			shininess: p.shininess,
+			waveHeight: 18,
+			waveSpeed: 0.7,
+			zoom: 0.9
 		} );
 		root.classList.add( 'bg3d-live' );
 	}
@@ -54,7 +52,7 @@
 		document.body.appendChild( s );
 	}
 	function boot() {
-		load( cfg.three, function () { load( cfg.fog, start ); } );
+		load( cfg.three, function () { load( cfg.waves, start ); } );
 		new MutationObserver( function () { if ( fx && mode() !== cur ) { start(); } } ).observe( root, { attributes: true, attributeFilter: [ 'class' ] } );
 	}
 	if ( 'requestIdleCallback' in window ) { requestIdleCallback( boot, { timeout: 1500 } ); } else { setTimeout( boot, 300 ); }
