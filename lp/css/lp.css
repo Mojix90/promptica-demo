@@ -262,3 +262,5 @@ p{margin:0}
 @media (max-width:600px){.hai-front{width:78%;left:-2%;bottom:-8%}}
 @media (max-width:600px){.hai-front .frame-bar span{display:none}.hai-shot{padding-bottom:90px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.stage-fallback{border-radius:28px;object-fit:cover;-webkit-mask-image:radial-gradient(120% 110% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(120% 110% at 50% 50%,#000 62%,transparent 100%)}
