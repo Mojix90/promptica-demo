@@ -1,0 +1,2 @@
+Yekan Bakh (FaNum) — https://github.com/AmirAbbasVafaee/persian-fonts-cdn
+CDN CSS: https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/css/yekan-bakh.css
