@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب پرامپتیکا | قالب وردپرس فروش پرامپت، دوره و اشتراک هوش مصنوعی</title>
+<meta name="description" content="پرامپتیکا قالب وردپرس فارسی و راست‌چین برای فروش پرامپت، دوره‌های آموزشی و اشتراک هوش مصنوعی؛ با اجرای آنلاین پرامپت از طریق هیرو ای‌آی، درگاه زرین‌پال و حالت تاریک.">
+<meta name="theme-color" content="#08070d">
+<meta property="og:title" content="قالب وردپرس پرامپتیکا">
+<meta property="og:description" content="فروشگاه پرامپت و آکادمی هوش مصنوعی خود را در یک قالب راه‌اندازی کنید.">
+<meta property="og:image" content="lp/img/og-cover.jpg">
+<link rel="preload" href="lp/fonts/Lalezar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lp/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lp/css/atropos.min.css">
+<link rel="stylesheet" href="lp/css/lp.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"./lp/vendor/three.module.js","three/addons/":"./lp/vendor/addons/"}}</script>
+<link rel="modulepreload" href="lp/vendor/three.module.js">
+<link rel="modulepreload" href="lp/vendor/three.core.js">
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+ <symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.94a.5.5 0 0 0-.76-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="پرامپتیکا، بازگشت به بالا"><b aria-hidden="true">پ</b><span>پرامپتیکا<small>Promptica WordPress Theme</small></span></a>
+  <nav class="nav" id="nav" aria-label="بخش‌های صفحه">
+   <a href="#features">امکانات</a><a href="#heroai">هیرو ای‌آی</a><a href="#screens">تصاویر محیط قالب</a><a href="#pages">صفحات دمو</a><a href="#package">مشخصات</a><a href="#faq">سوالات متداول</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="باز کردن منو"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <div class="hdr-cta">
+   <a class="btn btn-glass" href="home/"><svg aria-hidden="true"><use href="#i-eye"/></svg>دموی زنده</a>
+   <a class="btn btn-buy" href="https://www.zhaket.com/web/promptica" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cart"/></svg>خرید از ژاکت</a>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <span class="badge"><i>جدید ۱.۳</i>اجرای پرامپت با هیرو ای‌آی، داخل سایت خودتان</span>
+   <h1 id="hero-title">فروشگاه پرامپت و آکادمی هوش مصنوعی، در یک قالب</h1>
+   <p class="hero-lead">پرامپتیکا قالب وردپرس فارسی و راست‌چین است برای فروش پرامپت، دوره‌های ویدیویی و اشتراک زمان‌دار؛ با قفل محتوا، پیشرفت درس، درگاه زرین‌پال و افزونهٔ اختصاصی پرامپتیکا کور.</p>
+   <div class="hero-actions">
+    <a class="btn btn-buy" href="https://www.zhaket.com/web/promptica" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cart"/></svg>خرید از ژاکت</a>
+    <a class="btn btn-glass" href="home/"><svg aria-hidden="true"><use href="#i-eye"/></svg>مشاهدهٔ دموی زنده</a>
+   </div>
+   <div class="hero-facts">
+    <div><strong>۲۰+ صفحه</strong>دموی واقعی و قابل درون‌ریزی</div>
+    <div><strong>ووکامرس ۱۱</strong>سازگار با HPOS و تسویهٔ بلوکی</div>
+    <div><strong>روشن و تاریک</strong>با تشخیص خودکار</div>
+   </div>
+  </div>
+  <div class="stage stage3d">
+   <img class="stage-fallback" src="lp/img/3d/hero-3d.webp" width="1168" height="1064" alt="صحنه سه‌بعدی پرامپتیکا: کارت پرامپت، هوش مصنوعی و ابزارهای خلاقیت" fetchpriority="high">
+   <canvas id="hero-canvas" aria-hidden="true"></canvas>
+   <div class="stage-chip chip-pay"><em aria-hidden="true"><svg width="14" height="14"><use href="#i-check"/></svg></em>پرداخت موفق زرین‌پال</div>
+   <div class="stage-chip chip-run"><em aria-hidden="true"><svg width="14" height="14"><use href="#i-lock"/></svg></em>فقط برای خریدار</div>
+  </div>
+ </div>
+</section>
+
+<div class="strip" aria-label="ابزارهای پشتیبانی‌شده">
+ <div class="wrap"><span>دسته‌بندی آماده برای</span><b>ChatGPT</b><b>Claude</b><b>Gemini</b><b>Midjourney</b><span>و هر ابزاری که اضافه کنید</span></div>
+</div>
+
+<section class="sec" id="features" aria-labelledby="f-title">
+ <div class="wrap">
+  <div class="sec-head" data-reveal>
+   <span class="kick">امکانات کلیدی</span>
+   <h2 id="f-title">هر چیزی که یک فروشگاه محصول دیجیتال هوش مصنوعی لازم دارد</h2>
+   <p>منطق فروش در افزونهٔ همراه «Promptica Core» است؛ قالب را عوض کنید، پرامپت‌ها و دوره‌ها و اشتراک‌ها سر جایشان می‌مانند.</p>
+  </div>
+  <div class="bento">
+   <article class="tile t-lock" data-reveal>
+    <span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+    <h3>فروش پرامپت با قفل محتوا</h3>
+    <p>متن کامل پرامپت فقط برای خریدار یا مشترک فعال نمایش داده می‌شود و بقیه پیش‌نمایش و دکمهٔ خرید می‌بینند. کپی با یک کلیک، نمونهٔ خروجی و تصویر نمونه.</p>
+    <div class="shot shot3d"><img src="lp/img/3d/scene-02-lock.webp" width="744" height="375" alt="نمای سه‌بعدی صفحهٔ پرامپت قفل‌شده کنار یک قفل طلایی" loading="lazy" decoding="async"></div>
+   </article>
+   <article class="tile t-course" data-reveal>
+    <span class="ic"><svg aria-hidden="true"><use href="#i-cap"/></svg></span>
+    <h3>آکادمی و پیشرفت درس</h3>
+    <p>دوره با درس‌های ویدیویی؛ تیک هر درس بدون رفرش ذخیره می‌شود و جابه‌جایی درس‌ها پیشرفت کسی را خراب نمی‌کند.</p>
+    <div class="tile-img"><img src="lp/img/3d/scene-03-course.webp" width="744" height="375" alt="نمای سه‌بعدی صفحهٔ دوره با کلاه فارغ‌التحصیلی" loading="lazy" decoding="async"></div>
+    <div class="progress" aria-hidden="true"><div><span class="bar"></span></div><small>۳ از ۴ درس تکمیل شده</small></div>
+   </article>
+   <article class="tile t-sub" data-reveal>
+    <span class="ic"><svg aria-hidden="true"><use href="#i-gem"/></svg></span>
+    <h3>اشتراک زمان‌دار</h3>
+    <p>هر محصول مجازی را اشتراک ۳۰ یا ۹۰ روزه کنید؛ خرید دوباره مدت را تمدید می‌کند و بازپرداخت جزئی فقط سهم خودش را کم می‌کند.</p>
+   </article>
+   <article class="tile t-zar" data-reveal>
+    <span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span>
+    <h3>درگاه زرین‌پال داخلی</h3>
+    <p>سازگار با تسویه‌حساب بلوکی و HPOS ووکامرس، حالت آزمایشی و تکمیل خودکار سفارش مجازی برای تحویل فوری.</p>
+   </article>
+   <article class="tile t-vid" data-reveal>
+    <span class="ic"><svg aria-hidden="true"><use href="#i-video"/></svg></span>
+    <h3>ویدیوی محافظت‌شده</h3>
+    <p>ویدیوی درس‌ها از پوشهٔ خصوصی و فقط برای دانشجوی مجاز پخش می‌شود؛ لینک مستقیم به فایل لو نمی‌رود.</p>
+   </article>
+   <div class="tile t-list" data-reveal>
+    <div><h3>درون‌ریزی یک‌کلیکی</h3><p>پرامپت‌ها، دوره‌ها، برگه‌ها و تصاویر دمو با یک دکمه.</p></div>
+    <div><h3>تاریخ شمسی</h3><p>تاریخ نوشته‌ها و سفارش‌ها به شمسی، بدون افزونهٔ اضافه.</p></div>
+    <div><h3>سفارشی‌ساز</h3><p>متن صفحهٔ اول، نظرات مشتریان، پشتیبانی و رنگ برند.</p></div>
+    <div><h3>بدون منبع خارجی</h3><p>فونت وزیرمتن و آیکون‌ها محلی‌اند؛ سریع و بدون فیلتر.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec heroai" id="heroai" aria-labelledby="h-title">
+ <div class="wrap hai-grid">
+  <div data-reveal>
+   <div class="sec-head" style="margin-bottom:28px">
+    <span class="kick">یکپارچه با هیرو ای‌آی (HeroAI)</span>
+    <h2 id="h-title">مشتری پرامپت را می‌خرد و همان‌جا اجرایش می‌کند</h2>
+    <p>زیر متن کامل هر پرامپت، جعبهٔ «اجرا با هیرو ای‌آی» قرار می‌گیرد. کاربر ورودی خودش را می‌نویسد و خروجی GPT، Claude یا Gemini را روی صفحه می‌بیند؛ پرداخت ریالی و بدون نیاز به تغییر IP.</p>
+   </div>
+   <ol class="hai-steps">
+    <li><div><strong>کلید را وارد کنید</strong><p>در heroai.ir کلید API بسازید و در «ووکامرس ← پرامپتیکا» ذخیره کنید. دکمهٔ «تست اتصال» همان‌جا درستی کلید را چک می‌کند.</p></div></li>
+    <li><div><strong>مدل و سقف را تعیین کنید</strong><p>شناسهٔ مدل، سقف اجرای روزانهٔ هر کاربر و حداکثر طول پاسخ؛ هزینهٔ کیف پول دست خودتان است.</p></div></li>
+    <li><div><strong>امن از روز اول</strong><p>کلید فقط روی سرور است و متن پرامپت سمت سرور خوانده می‌شود؛ کسی که نخریده نمی‌تواند اجرا کند.</p></div></li>
+   </ol>
+   <div class="hai-models" aria-label="نمونهٔ مدل‌ها"><span>claude-sonnet</span><span>claude-opus</span><span>gpt-5.6-terra</span><span>gpt-4o</span><span>gemini-3.8-flash</span></div>
+   <p class="hai-note">حساب هیرو ای‌آی ندارید؟ در سایت <span class="ltr">heroai.ir</span> به‌رایگان ثبت‌نام کنید.</p>
+  </div>
+  <div class="hai-shot" data-reveal>
+   <div class="atropos hai-atropos"><div class="atropos-scale"><div class="atropos-rotate"><div class="atropos-inner">
+    <div class="frame hai-admin" data-atropos-offset="-2"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>پیشخوان ← ووکامرس ← پرامپتیکا</span></div><img src="lp/img/admin-heroai.webp" width="1200" height="750" alt="تنظیمات اتصال هیرو ای‌آی در پیشخوان وردپرس: کلید API، مدل، سقف روزانه و تست اتصال" loading="lazy"></div>
+    <div class="frame hai-front" data-atropos-offset="6"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>promptica.ir/prompts/product-photo</span></div><img src="lp/img/runner-card.webp" width="798" height="610" alt="جعبهٔ اجرای پرامپت با خروجی هیرو ای‌آی در صفحهٔ پرامپت" loading="lazy"></div>
+   </div></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec gallery" id="screens" aria-labelledby="s-title">
+ <div class="wrap">
+  <div class="sec-head" data-reveal>
+   <span class="kick">تصاویر محیط قالب و افزونه</span>
+   <h2 id="s-title">صفحه‌به‌صفحه، همان چیزی که مشتری شما می‌بیند</h2>
+   <p>تصاویر از دموی نصب‌شده گرفته شده‌اند. زیر هر نمای سه‌بعدی، صفحه‌ها را تک‌به‌تک ببینید؛ روی قاب‌های بلند بروید تا کل صفحه اسکرول شود.</p>
+  </div>
+  <div class="g-tabs" role="tablist" aria-label="نوع نمایش">
+   <button role="tab" aria-selected="true" aria-controls="g-desk" id="t-desk">دسکتاپ و موبایل</button>
+   <button role="tab" aria-selected="false" aria-controls="g-dark" id="t-dark" tabindex="-1">حالت تاریک</button>
+   <button role="tab" aria-selected="false" aria-controls="g-admin" id="t-admin" tabindex="-1">پیشخوان و افزونه</button>
+   <button role="tab" aria-selected="false" aria-controls="g-mob" id="t-mob" tabindex="-1">موبایل</button>
+  </div>
+  <div id="g-desk" role="tabpanel" aria-labelledby="t-desk">
+   <figure class="device" data-reveal><div class="atropos dev-atropos"><div class="atropos-scale"><div class="atropos-rotate"><div class="atropos-inner"><img src="lp/img/3d/dev-1-home-1400.webp" srcset="lp/img/3d/dev-1-home-800.webp 800w, lp/img/3d/dev-1-home-1400.webp 1400w" sizes="(max-width:1220px) calc(100vw - 32px), 1180px" width="1400" height="875" alt="صفحهٔ اصلی پرامپتیکا روی لپ‌تاپ، تبلت و موبایل در صحنهٔ سه‌بعدی" loading="lazy" decoding="async" data-atropos-offset="0"></div></div></div></div></figure>
+   <div class="g-viewport" tabindex="0" aria-label="اسلایدر تصاویر دسکتاپ">
+    <div class="g-track">
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>صفحهٔ اصلی</span></div><div class="scrollshot"><img src="lp/img/full-home.webp" width="1000" height="3200" alt="کل صفحهٔ اصلی پرامپتیکا" loading="lazy"></div></div><figcaption><strong>صفحهٔ اصلی</strong><a href="home/">دیدن در دمو</a></figcaption></figure>
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>آرشیو پرامپت‌ها</span></div><img src="lp/img/prompts.webp" width="1200" height="750" alt="آرشیو پرامپت‌ها با فیلتر ابزار" loading="lazy"></div><figcaption><strong>آرشیو پرامپت‌ها</strong><a href="prompts/">دیدن در دمو</a></figcaption></figure>
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>تک پرامپت</span></div><div class="scrollshot"><img src="lp/img/full-prompt.webp" width="1000" height="1393" alt="صفحهٔ کامل یک پرامپت رایگان" loading="lazy"></div></div><figcaption><strong>تک پرامپت و اجرای آنلاین</strong><a href="prompts/product-photo/">دیدن در دمو</a></figcaption></figure>
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>دوره‌ها</span></div><img src="lp/img/courses.webp" width="1200" height="750" alt="آرشیو دوره‌ها" loading="lazy"></div><figcaption><strong>آرشیو دوره‌ها</strong><a href="courses/">دیدن در دمو</a></figcaption></figure>
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>تک دوره</span></div><div class="scrollshot"><img src="lp/img/full-course.webp" width="1000" height="1014" alt="صفحهٔ دوره با درس‌ها و پیشرفت" loading="lazy"></div></div><figcaption><strong>دوره و درس‌ها</strong><a href="courses/midjourney-pro/">دیدن در دمو</a></figcaption></figure>
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>پلن‌های اشتراک</span></div><img src="lp/img/plans.webp" width="1200" height="750" alt="جدول پلن‌های اشتراک" loading="lazy"></div><figcaption><strong>پلن‌های اشتراک</strong><a href="home/#plans">دیدن در دمو</a></figcaption></figure>
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>حساب کاربری</span></div><img src="lp/img/account.webp" width="1200" height="750" alt="ورود و حساب کاربری ووکامرس" loading="lazy"></div><figcaption><strong>حساب کاربری</strong><a href="my-account/">دیدن در دمو</a></figcaption></figure>
+     <figure class="g-item"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>پیشخوان وردپرس</span></div><img src="lp/img/admin-heroai.webp" width="1200" height="750" alt="صفحهٔ تنظیمات افزونهٔ پرامپتیکا کور" loading="lazy"></div><figcaption><strong>تنظیمات افزونهٔ Promptica Core</strong></figcaption></figure>
+    </div>
+   </div>
+  </div>
+  <div id="g-dark" role="tabpanel" aria-labelledby="t-dark" hidden>
+   <figure class="device" data-reveal><div class="atropos dev-atropos"><div class="atropos-scale"><div class="atropos-rotate"><div class="atropos-inner"><img src="lp/img/3d/dev-2-dark-1400.webp" srcset="lp/img/3d/dev-2-dark-800.webp 800w, lp/img/3d/dev-2-dark-1400.webp 1400w" sizes="(max-width:1220px) calc(100vw - 32px), 1180px" width="1400" height="875" alt="حالت تاریک قالب پرامپتیکا روی لپ‌تاپ و موبایل" loading="lazy" decoding="async" data-atropos-offset="0"></div></div></div></div></figure>
+   <div class="g-viewport" tabindex="0" aria-label="اسلایدر حالت تاریک">
+    <div class="g-track">
+     <figure class="g-item"><div class="frame"><img src="lp/img/dark-home.webp" width="1200" height="750" alt="صفحهٔ اصلی در حالت تاریک" loading="lazy"></div><figcaption><strong>صفحهٔ اصلی، تاریک</strong></figcaption></figure>
+     <figure class="g-item"><div class="frame"><img src="lp/img/dark-prompt.webp" width="1200" height="750" alt="صفحهٔ پرامپت در حالت تاریک" loading="lazy"></div><figcaption><strong>تک پرامپت، تاریک</strong></figcaption></figure>
+     <figure class="g-item"><div class="frame"><img src="lp/img/dark-courses.webp" width="1200" height="750" alt="دوره‌ها در حالت تاریک" loading="lazy"></div><figcaption><strong>دوره‌ها، تاریک</strong></figcaption></figure>
+    </div>
+   </div>
+  </div>
+  <div id="g-admin" role="tabpanel" aria-labelledby="t-admin" hidden>
+   <figure class="device" data-reveal><div class="atropos dev-atropos"><div class="atropos-scale"><div class="atropos-rotate"><div class="atropos-inner"><img src="lp/img/3d/dev-3-admin-1400.webp" srcset="lp/img/3d/dev-3-admin-800.webp 800w, lp/img/3d/dev-3-admin-1400.webp 1400w" sizes="(max-width:1220px) calc(100vw - 32px), 1180px" width="1400" height="875" alt="پیشخوان اختصاصی پرامپتیکا روی لپ‌تاپ در صحنهٔ سه‌بعدی" loading="lazy" decoding="async" data-atropos-offset="0"></div></div></div></div></figure>
+   <div class="admin-shots">
+    <figure><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>ووکامرس ← پرامپتیکا</span></div><img src="lp/img/admin-heroai.webp" width="1200" height="750" alt="صفحهٔ تنظیمات افزونهٔ Promptica Core: کلید هیرو ای‌آی، مدل، سقف روزانه و تست اتصال" loading="lazy" decoding="async"></div><figcaption>تنظیمات افزونهٔ Promptica Core</figcaption></figure>
+    <figure><div class="frame"><img src="lp/img/3d/scene-07-admin.webp" width="744" height="375" alt="داشبورد پیشخوان پرامپتیکا با آمار فروشگاه و راهنمای شروع" loading="lazy" decoding="async"></div><figcaption>داشبورد پرامپتیکا در پیشخوان</figcaption></figure>
+   </div>
+  </div>
+  <div id="g-mob" role="tabpanel" aria-labelledby="t-mob" hidden>
+   <div class="mobiles">
+    <img src="lp/img/m-prompt.webp" width="420" height="909" alt="صفحهٔ پرامپت در موبایل" loading="lazy">
+    <img src="lp/img/m-home.webp" width="420" height="909" alt="صفحهٔ اصلی در موبایل" loading="lazy">
+    <img src="lp/img/m-course.webp" width="420" height="909" alt="صفحهٔ دوره در موبایل" loading="lazy">
+   </div>
+  </div>
+  <p class="g-hint">برای دیدن بقیهٔ صفحه‌ها اسلایدر را بکشید.</p>
+ </div>
+</section>
+
+<section class="sec" id="pages" aria-labelledby="p-title">
+ <div class="wrap">
+  <div class="sec-head" data-reveal>
+   <span class="kick">صفحات دمو</span>
+   <h2 id="p-title">همهٔ صفحه‌ها کار می‌کنند؛ خودتان امتحان کنید</h2>
+  </div>
+  <div class="pages">
+   <a class="page-card" href="home/" data-reveal><img src="lp/img/home.webp" width="1200" height="750" alt="" loading="lazy"><span>صفحهٔ اصلی<small>خانه</small></span></a>
+   <a class="page-card" href="prompts/" data-reveal><img src="lp/img/prompts.webp" width="1200" height="750" alt="" loading="lazy"><span>پرامپت‌ها<small>آرشیو و فیلتر</small></span></a>
+   <a class="page-card" href="prompts/product-photo/" data-reveal><img src="lp/img/prompt.webp" width="1200" height="750" alt="" loading="lazy"><span>پرامپت رایگان<small>با اجرای آنلاین</small></span></a>
+   <a class="page-card" href="prompts/code-reviewer/" data-reveal><img src="lp/img/locked.webp" width="1200" height="750" alt="" loading="lazy"><span>پرامپت پولی<small>محتوای قفل</small></span></a>
+   <a class="page-card" href="courses/" data-reveal><img src="lp/img/courses.webp" width="1200" height="750" alt="" loading="lazy"><span>دوره‌ها<small>آکادمی</small></span></a>
+   <a class="page-card" href="ai-tool/chatgpt/" data-reveal><img src="lp/img/tool.webp" width="1200" height="750" alt="" loading="lazy"><span>صفحهٔ ابزار<small>ChatGPT</small></span></a>
+   <a class="page-card" href="blog/" data-reveal><img src="lp/img/blog.webp" width="1200" height="750" alt="" loading="lazy"><span>مجله<small>وبلاگ</small></span></a>
+   <a class="page-card" href="my-account/" data-reveal><img src="lp/img/account.webp" width="1200" height="750" alt="" loading="lazy"><span>حساب کاربری<small>ووکامرس</small></span></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="package" aria-labelledby="k-title" style="padding-top:0">
+ <div class="wrap spec">
+  <div data-reveal>
+   <div class="sec-head" style="margin-bottom:24px">
+    <span class="kick">مشخصات فنی</span>
+    <h2 id="k-title">نصب در چند دقیقه، با راهنمای فارسی قدم‌به‌قدم</h2>
+   </div>
+   <table class="req">
+    <caption class="sr">پیش‌نیازها</caption>
+    <tr><th scope="row">وردپرس</th><td>۶.۲ به بالا (آزموده با ۷.۱)</td></tr>
+    <tr><th scope="row">ووکامرس</th><td>۸.۰ به بالا (آزموده با ۱۱.۳)</td></tr>
+    <tr><th scope="row">PHP</th><td>۷.۴ به بالا (آزموده با ۸.۳)</td></tr>
+    <tr><th scope="row">نسخهٔ فعلی</th><td>قالب ۱.۲.۰ و افزونه ۱.۲.۰</td></tr>
+    <tr><th scope="row">زبان و جهت</th><td>فارسی، راست‌چین</td></tr>
+   </table>
+  </div>
+  <div class="pkg" data-reveal>
+   <h3>داخل بستهٔ دانلودی</h3>
+   <ul>
+    <li><b>promptica.zip</b>قالب اصلی، مستقیم از پیشخوان نصب می‌شود</li>
+    <li><b>promptica-core.zip</b>افزونهٔ همراه: پرامپت، دوره، اشتراک، زرین‌پال و هیرو ای‌آی</li>
+    <li><b>Dummy files</b>محتوای نمونه و تصاویر برای درون‌ریزی</li>
+    <li><b>Help.pdf</b>راهنمای فارسی نصب، تنظیمات و رفع مشکل</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="q-title">
+ <div class="wrap faq-grid">
+  <div class="sec-head" data-reveal>
+   <span class="kick">سوالات متداول</span>
+   <h2 id="q-title">پیش از خرید بپرسید</h2>
+   <p>سوالتان اینجا نیست؟ از بخش پشتیبانی ژاکت تیکت بزنید.</p>
+  </div>
+  <div class="faq-list">
+   <details><summary>برای فروش، به افزونهٔ دیگری نیاز دارم؟<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary><p>فقط ووکامرس (رایگان). افزونهٔ همراه Promptica Core داخل بسته است و پرامپت، دوره، اشتراک، درگاه زرین‌پال و اتصال هیرو ای‌آی را فراهم می‌کند.</p></details>
+   <details><summary>اجرای آنلاین پرامپت هزینه‌ای برای من دارد؟<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary><p>هر اجرا از کیف پول حساب هیرو ای‌آی شما کم می‌شود. با سقف اجرای روزانه و حداکثر طول پاسخ، هزینه را کنترل می‌کنید و هر وقت خواستید آن را خاموش کنید.</p></details>
+   <details><summary>کسی که پرامپت را نخریده می‌تواند متنش را ببیند یا اجرا کند؟<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary><p>خیر. متن کامل فقط برای خریدار، مشترک فعال یا مدیر سایت ارسال می‌شود و اجرای آنلاین هم سمت سرور همین دسترسی را بررسی می‌کند.</p></details>
+   <details><summary>می‌توانم دمو را دقیقاً مثل پیش‌نمایش نصب کنم؟<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary><p>بله. از «ووکامرس ← پرامپتیکا» دکمهٔ درون‌ریزی دمو را بزنید یا فایل XML پوشهٔ Dummy files را با درون‌ریز وردپرس وارد کنید.</p></details>
+   <details><summary>اشتراک چطور کار می‌کند؟<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary><p>یک محصول مجازی را اشتراک می‌کنید و مدت را به روز می‌نویسید. خریدار تا پایان مدت به همهٔ پرامپت‌ها و دوره‌های پولی دسترسی دارد و خرید دوباره مدت را تمدید می‌کند.</p></details>
+   <details><summary>با درگاه‌های دیگر هم کار می‌کند؟<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary><p>بله. فروش روی ووکامرس است، پس هر درگاه سازگار با ووکامرس کار می‌کند؛ زرین‌پال آماده داخل افزونه است.</p></details>
+   <details><summary>به‌روزرسانی‌ها چطور می‌رسد؟<i aria-hidden="true"><svg><use href="#i-plus"/></svg></i></summary><p>نسخه‌های جدید از حساب ژاکت شما دانلود می‌شوند. روش به‌روزرسانی بدون از دست رفتن تنظیمات در راهنمای فارسی آمده است.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="cta" aria-labelledby="c-title">
+ <div class="wrap">
+  <div class="cta-cover" data-reveal><div class="atropos cover-atropos"><div class="atropos-scale"><div class="atropos-rotate"><div class="atropos-inner"><img src="lp/img/3d/cover-420.webp" srcset="lp/img/3d/cover-420.webp 420w, lp/img/3d/cover-700.webp 700w" sizes="(max-width:600px) 70vw, 300px" width="700" height="700" alt="کاور سه‌بعدی پرامپتیکا: قالب و افزونه هوشمند تولید محتوا با هوش مصنوعی" loading="lazy" decoding="async" data-atropos-offset="0"></div></div></div></div></div>
+  <div class="cta-text" data-reveal><h2 id="c-title">فروشگاه پرامپت خودتان را همین امروز باز کنید</h2><p>نسخهٔ ۱.۳ با اجرای آنلاین پرامپت از طریق هیرو ای‌آی.</p><div class="cta-actions"><a class="btn btn-buy" href="https://www.zhaket.com/web/promptica" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cart"/></svg>خرید از ژاکت</a><a class="btn btn-line" href="home/">دموی زنده</a></div></div>
+ </div>
+</section>
+</main>
+
+<footer class="ftr">
+ <div class="wrap ftr-top">
+  <div><a class="logo" href="#top"><b aria-hidden="true">پ</b><span>پرامپتیکا<small>Promptica WordPress Theme</small></span></a><p>قالب وردپرس فارسی برای فروش پرامپت، دوره و اشتراک هوش مصنوعی، با افزونهٔ همراه و اتصال به هیرو ای‌آی.</p></div>
+  <div><h3>معرفی</h3><ul><li><a href="#features">امکانات</a></li><li><a href="#heroai">هیرو ای‌آی</a></li><li><a href="#screens">تصاویر</a></li><li><a href="#faq">سوالات متداول</a></li></ul></div>
+  <div><h3>دمو</h3><ul><li><a href="home/">صفحهٔ اصلی</a></li><li><a href="prompts/">پرامپت‌ها</a></li><li><a href="courses/">دوره‌ها</a></li><li><a href="blog/">مجله</a></li></ul></div>
+  <div class="ftr-buy"><p>لایسنس، به‌روزرسانی و پشتیبانی از طریق ژاکت.</p><a class="btn btn-buy" href="https://www.zhaket.com/web/promptica" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cart"/></svg>خرید از ژاکت</a></div>
+ </div>
+ <div class="wrap ftr-bot"><span>© ۱۴۰۵ پرامپتیکا، فروشگاه پرامپتو در ژاکت</span><span>تصاویر محصولات دمو نمایشی‌اند. انیمیشن‌ها با three.js، GSAP و Atropos.</span></div>
+</footer>
+
+<script src="lp/js/gsap.min.js" defer></script>
+<script src="lp/js/ScrollTrigger.min.js" defer></script>
+<script src="lp/js/atropos.min.js" defer></script>
+<script src="lp/js/lp.js" defer></script>
+<!-- hero3d disabled: static v11 hero -->
+</body>
+</html>
