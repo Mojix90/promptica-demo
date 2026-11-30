@@ -1,0 +1,3 @@
+IranSansX Pro (FaNum) — font files supplied by the user with the package.
+Weights included: Regular 400, Medium 500, DemiBold 600, Bold 700,
+ExtraBold 800, Black 900, ExtraBlack 950, Heavy 1000.
