@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>کش‌بان | افزونه سبد خرید و کش‌بک ووکامرس</title>
+    <link rel="stylesheet" href="cashban.css" />
+    <link rel="stylesheet" href="cashban-hero.css" />
+    <script>
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("x-js");
+      }
+    </script>
+    <style>
+      @font-face { font-family: "Peyda"; src: url("PeydaWeb-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Peyda"; src: url("PeydaWeb-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Peyda"; src: url("PeydaWeb-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Dana"; src: url("DanaFaNum-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Dana"; src: url("DanaFaNum-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Dana"; src: url("DanaFaNum-DemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+      :root {
+        --x-em: #059669; --x-em2: #10b981; --x-em-ink: #047857; --x-deep: #064e3b; --x-mint: #ecfdf5;
+        --x-orange: #ea580c; --x-orange-ink: #c2410c; --x-orange-hover: #9a3412; --x-gold: #fde047;
+        --x-ink: #064e3b; --x-ink-2: #36584e; --x-line: #cdeee0; --x-red: #b91c1c;
+        --x-s1: 8px; --x-s2: 16px; --x-s3: 24px; --x-s4: 32px; --x-s5: 40px; --x-s6: 48px; --x-s8: 64px; --x-s10: 80px;
+        --x-r: 24px; --x-r-s: 16px;
+        --x-head: "Peyda", system-ui, sans-serif;
+        --x-body: "Dana", system-ui, sans-serif;
+        --x-shadow: 0 1px 2px rgba(6, 78, 59, .06), 0 8px 24px rgba(6, 78, 59, .08), 0 24px 48px -24px rgba(6, 78, 59, .18);
+        --x-shadow-hi: 0 2px 4px rgba(6, 78, 59, .08), 0 16px 32px rgba(6, 78, 59, .12), 0 32px 64px -24px rgba(6, 78, 59, .28);
+        --x-ease: cubic-bezier(.2, .8, .2, 1);
+      }
+      html { scroll-padding-top: 136px; }
+      body { background: var(--x-mint); color: var(--x-ink); font-family: var(--x-body); font-weight: 400; font-size: 17px; line-height: 1.85; letter-spacing: 0; }
+      body *, h1, h2, h3, h4 { letter-spacing: 0; }
+      h1 { font-family: var(--x-head); font-weight: 900; }
+      h2 { font-family: var(--x-head); font-weight: 800; overflow-wrap: break-word; }
+      h3, h4, .x-btn, .x-label { font-family: var(--x-head); font-weight: 700; }
+      p b, p strong, li b { font-family: var(--x-body); font-weight: 600; }
+      .x-latin { direction: ltr; unicode-bidi: isolate; }
+
+      /* buttons */
+      .x-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: var(--x-s1);
+        min-height: 48px; padding: 0 var(--x-s3); border-radius: 999px; font-size: 17px; line-height: 1;
+        text-decoration: none; border: 2px solid transparent; cursor: pointer; white-space: nowrap;
+        transition: transform .2s var(--x-ease), box-shadow .2s var(--x-ease), background-color .2s, color .2s, border-color .2s;
+      }
+      .x-btn svg { width: 20px; height: 20px; flex: none; }
+      .x-btn--orange { background: var(--x-orange-ink); color: #fff; box-shadow: 0 8px 20px -8px rgba(234, 88, 12, .7); }
+      .x-btn--orange:hover { background: var(--x-orange-hover); transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(234, 88, 12, .75); }
+      .x-btn--ghost { color: #fff; border-color: rgba(255, 255, 255, .7); background-color: #0a5c46; }
+      .x-btn--ghost:hover { background: #fff; color: var(--x-deep); border-color: #fff; transform: translateY(-2px); }
+      .x-btn:active { transform: translateY(0); }
+      .x-btn:focus-visible, .x-header a:focus-visible, summary:focus-visible, .x-card:focus-within {
+        outline: 3px solid var(--x-gold); outline-offset: 3px;
+      }
+      .x-header a:focus-visible { outline-color: var(--x-orange-ink); }
+
+      /* header */
+      .x-header {
+        position: sticky; top: var(--x-s1); z-index: 50;
+        display: flex; align-items: center; flex-wrap: wrap; gap: var(--x-s1) var(--x-s3);
+        padding: var(--x-s1) var(--x-s1) var(--x-s1) var(--x-s1); padding-inline-start: var(--x-s3);
+        background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+        border: 1px solid rgba(255, 255, 255, .9); border-radius: var(--x-r); box-shadow: var(--x-shadow);
+      }
+      .x-logo { display: inline-flex; align-items: center; gap: var(--x-s1); font-family: var(--x-head); font-weight: 800; font-size: 24px; line-height: 1.3; color: var(--x-deep); text-decoration: none; min-height: 44px; }
+      .x-logo svg { width: 32px; height: 32px; }
+      .x-logo span b { color: var(--x-em-ink); font-weight: inherit; }
+      .x-menu { display: flex; gap: var(--x-s1); margin-inline-end: auto; list-style: none; padding: 0; margin-block: 0; }
+      .x-menu a {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0 var(--x-s2); border-radius: 999px;
+        font-family: var(--x-head); font-weight: 700; font-size: 16px; color: var(--x-ink); text-decoration: none; transition: background-color .2s, color .2s;
+      }
+      .x-menu a:hover { background: var(--x-mint); color: var(--x-em-ink); }
+      .x-header .x-btn { min-height: 44px; padding: 0 var(--x-s2); font-size: 16px; }
+      @media (max-width: 760px) {
+        .x-header { padding-inline-start: var(--x-s2); }
+        .x-header .x-btn { margin-inline-start: auto; }
+        .x-menu { order: 3; flex-basis: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; justify-content: space-between; }
+        .x-menu::-webkit-scrollbar { display: none; }
+        .x-menu a { padding: 0 var(--x-s1); font-size: 15px; }
+      }
+
+      /* hero */
+      .x-hero { position: relative; overflow: hidden; border-radius: var(--x-r); background: var(--x-deep); color: #fff; box-shadow: var(--x-shadow-hi); isolation: isolate; }
+      .x-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+      .x-hero::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: linear-gradient(to left, rgba(6, 78, 59, .97) 0%, rgba(6, 78, 59, .9) 42%, rgba(6, 78, 59, .45) 72%, rgba(6, 78, 59, .15) 100%);
+      }
+      .x-hero__in { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: var(--x-s4); padding: var(--x-s10) var(--x-s8); min-height: 520px; }
+      .x-hero__eyebrow {
+        display: inline-flex; align-items: center; gap: var(--x-s1); padding: var(--x-s1) var(--x-s2); border-radius: 999px;
+        background-color: #0a5c46; border: 1px solid rgba(255, 255, 255, .25); font-family: var(--x-head); font-weight: 700; font-size: 15px; line-height: 1.4;
+      }
+      .x-hero__eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--x-gold); box-shadow: 0 0 0 4px rgba(253, 224, 71, .25); }
+      .x-hero h1 { font-size: clamp(44px, 8vw, 88px); line-height: 1.15; margin-top: var(--x-s3); letter-spacing: 0; }
+      .x-hero h1 .x-gold { color: var(--x-gold); text-shadow: 0 6px 24px rgba(253, 224, 71, .25); }
+      .x-hero__sub { font-family: var(--x-head); font-weight: 700; font-size: clamp(20px, 3vw, 28px); line-height: 1.5; margin-top: var(--x-s1); color: #fff; }
+      .x-hero__line { margin-top: var(--x-s2); max-width: 34em; font-size: 17px; color: #e2f7ee; }
+      .x-hero__cta { display: flex; flex-wrap: wrap; gap: var(--x-s2); margin-top: var(--x-s4); }
+      .x-hero__art { display: flex; justify-content: center; }
+      .x-hero__art img { width: 100%; max-width: 420px; height: auto; filter: drop-shadow(0 32px 40px rgba(0, 0, 0, .35)); }
+      @media (max-width: 860px) {
+        .x-hero::before { background: linear-gradient(to bottom, rgba(6, 78, 59, .95) 0%, rgba(6, 78, 59, .88) 60%, rgba(6, 78, 59, .7) 100%); }
+        .x-hero__in { grid-template-columns: 1fr; padding: var(--x-s6) var(--x-s3) var(--x-s4); min-height: 0; gap: var(--x-s3); }
+        .x-hero__art img { max-width: 280px; }
+      }
+      @media (max-width: 400px) {
+        .x-hero__in { padding-inline: var(--x-s2); }
+        .x-hero__cta .x-btn { flex: 1 1 100%; }
+      }
+
+      /* float + reveal */
+      @keyframes x-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+      .x-float { animation: x-float 6s ease-in-out infinite; }
+      .x-float--slow { animation-duration: 8s; }
+      .x-js .x-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--x-ease), transform .7s var(--x-ease); }
+      .x-js .x-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .x-float { animation: none; }
+        .x-btn, .x-card, .x-shot { transition: none !important; }
+      }
+
+      /* stats strip */
+      .x-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--x-s2); }
+      .x-stat {
+        display: flex; align-items: center; gap: var(--x-s2); padding: var(--x-s3); background: #fff; border-radius: var(--x-r);
+        box-shadow: var(--x-shadow); border: 1px solid var(--x-line);
+      }
+      .x-stat__ic { flex: none; width: 48px; height: 48px; border-radius: var(--x-r-s); display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, var(--x-em2), var(--x-em-ink)); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 8px 16px -6px rgba(5, 150, 105, .6); }
+      .x-stat__ic svg { width: 24px; height: 24px; }
+      .x-stat b { display: block; font-family: var(--x-head); font-weight: 800; font-size: 19px; line-height: 1.4; color: var(--x-deep); }
+      .x-stat small { display: block; font-size: 14px; line-height: 1.6; color: var(--x-ink-2); }
+      @media (max-width: 900px) { .x-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 480px) {
+        .x-stat { flex-direction: column; align-items: flex-start; gap: var(--x-s1); padding: var(--x-s2); }
+        .x-stat b { font-size: 17px; }
+      }
+
+      /* sections */
+      .x-sec { padding-block: var(--x-s8) 0; }
+      .x-head { max-width: 640px; margin: 0 auto var(--x-s5); text-align: center; }
+      .x-label { display: inline-block; font-size: 15px; line-height: 1.4; color: var(--x-em-ink); background: #d1fae5; padding: var(--x-s1) var(--x-s2); border-radius: 999px; }
+      .x-head h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.3; margin-top: var(--x-s2); color: var(--x-deep); }
+      .x-head p { margin-top: var(--x-s2); color: var(--x-ink-2); font-size: 17px; }
+      @media (max-width: 600px) { .x-sec { padding-top: var(--x-s6); } .x-head { margin-bottom: var(--x-s4); } }
+
+      /* cards */
+      .x-card {
+        position: relative; background: #fff; border-radius: var(--x-r); padding: var(--x-s4); box-shadow: var(--x-shadow); border: 1px solid var(--x-line);
+        transition: transform .3s var(--x-ease), box-shadow .3s var(--x-ease), border-color .3s;
+      }
+      .x-card:hover { transform: translateY(-4px); box-shadow: var(--x-shadow-hi); border-color: #a7f3d0; }
+      .x-card h3 { font-size: 22px; line-height: 1.45; color: var(--x-deep); }
+      .x-card p { color: var(--x-ink-2); margin-top: var(--x-s1); }
+
+      .x-adv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--x-s3); }
+      .x-adv .x-card { padding: var(--x-s5); overflow: hidden; background: linear-gradient(160deg, #fff 0%, #fff 45%, #d1fae5 100%); border-color: #a7f3d0; }
+      .x-adv .x-card::after { content: ""; position: absolute; inset-inline-start: -60px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(16, 185, 129, .22), transparent 70%); pointer-events: none; }
+      .x-adv__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--x-s2); }
+      .x-adv__badge { font-family: var(--x-head); font-weight: 700; font-size: 14px; line-height: 1.4; background: var(--x-deep); color: var(--x-gold); padding: var(--x-s1) var(--x-s2); border-radius: 999px; white-space: nowrap; }
+      .x-adv img { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 16px 20px rgba(6, 78, 59, .25)); }
+      .x-adv h3 { font-size: clamp(24px, 3.4vw, 30px); margin-top: var(--x-s3); }
+      .x-adv p { font-size: 17px; margin-top: var(--x-s2); }
+      .x-adv ul { list-style: none; padding: 0; margin: var(--x-s3) 0 0; display: grid; gap: var(--x-s1); }
+      .x-adv li { display: flex; gap: var(--x-s1); align-items: flex-start; color: var(--x-ink); }
+      .x-adv li svg { flex: none; width: 20px; height: 20px; margin-top: 6px; color: var(--x-em-ink); }
+      @media (max-width: 760px) { .x-adv { grid-template-columns: 1fr; } .x-adv .x-card { padding: var(--x-s4) var(--x-s3); } .x-adv img { width: 96px; height: 96px; } }
+
+      .x-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--x-s3); }
+      .x-feats .x-card { display: flex; flex-direction: column; }
+      .x-ficon { width: 88px; height: 88px; margin-bottom: var(--x-s3); display: grid; place-items: center; border-radius: var(--x-r); background: radial-gradient(circle at 50% 60%, #d1fae5, var(--x-mint) 70%); }
+      .x-ficon img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(6, 78, 59, .22)); transition: transform .3s var(--x-ease); }
+      .x-card:hover .x-ficon img, .x-card:hover .x-ficon .x-badge3d { transform: scale(1.08) rotate(-4deg); }
+      .x-badge3d { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #34d399, var(--x-em-ink)); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .4), inset 0 -4px 0 rgba(6, 78, 59, .35), 0 12px 18px -6px rgba(5, 150, 105, .55); transition: transform .3s var(--x-ease); }
+      .x-badge3d--orange { background: linear-gradient(145deg, #fb923c, var(--x-orange-ink)); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .4), inset 0 -4px 0 rgba(124, 45, 18, .35), 0 12px 18px -6px rgba(234, 88, 12, .55); }
+      .x-badge3d svg { width: 32px; height: 32px; }
+      @media (max-width: 960px) { .x-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 600px) { .x-feats { grid-template-columns: 1fr; gap: var(--x-s2); } .x-feats .x-card { padding: var(--x-s3); } }
+
+      /* showcase */
+      .x-shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--x-s3); align-items: start; }
+      .x-shot { margin: 0; transition: transform .3s var(--x-ease); }
+      .x-shot:hover { transform: translateY(-4px); }
+      .x-shot--wide { grid-column: span 4; }
+      .x-shot--phone { grid-column: span 2; }
+      .x-shot--half { grid-column: span 3; }
+      .x-browser { background: #fff; border-radius: var(--x-r); box-shadow: var(--x-shadow-hi); border: 1px solid var(--x-line); overflow: hidden; }
+      .x-browser__bar { display: flex; align-items: center; gap: var(--x-s2); padding: 12px var(--x-s2); background: #f4fbf8; border-bottom: 1px solid var(--x-line); direction: ltr; }
+      .x-browser__dots { display: flex; gap: 6px; flex: none; }
+      .x-browser__dots i { width: 12px; height: 12px; border-radius: 50%; background: #f87171; }
+      .x-browser__dots i:nth-child(2) { background: #fbbf24; }
+      .x-browser__dots i:nth-child(3) { background: #34d399; }
+      .x-browser__url { flex: 1; min-width: 0; height: 28px; border-radius: 999px; background: #fff; border: 1px solid var(--x-line); display: flex; align-items: center; gap: 6px; padding: 0 12px; color: var(--x-ink-2); font-size: 13px; font-family: system-ui, sans-serif; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .x-browser__url svg { width: 12px; height: 12px; flex: none; color: var(--x-em-ink); }
+      .x-browser img { width: 100%; height: auto; }
+      .x-phone { width: min(100%, 260px); margin: 0 auto; padding: 10px; border-radius: 40px; background: linear-gradient(160deg, #0f3d31, #052e25); box-shadow: var(--x-shadow-hi), inset 0 0 0 2px rgba(255, 255, 255, .12); position: relative; }
+      .x-phone::before { content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 72px; height: 20px; border-radius: 999px; background: #052e25; z-index: 1; }
+      .x-phone img { width: 100%; height: auto; border-radius: 30px; }
+      .x-shot figcaption { margin-top: var(--x-s2); text-align: center; font-family: var(--x-body); font-weight: 500; font-size: 14px; line-height: 1.6; color: var(--x-deep); display: flex; justify-content: center; align-items: center; gap: var(--x-s1); }
+      .x-shot figcaption::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--x-em2); flex: none; }
+      @media (max-width: 860px) { .x-shot--wide, .x-shot--phone, .x-shot--half { grid-column: 1 / -1; } .x-shots { gap: var(--x-s4); } }
+
+      /* compare */
+      .x-tcard { background: #fff; border-radius: var(--x-r); box-shadow: var(--x-shadow); border: 1px solid var(--x-line); padding: var(--x-s2); }
+      .x-tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--x-r-s); }
+      .x-tscroll:focus-visible { outline: 3px solid var(--x-em-ink); }
+      .x-table { font-family: var(--x-body); font-size: 17px; width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; }
+      .x-table th, .x-table td { padding: var(--x-s2); text-align: center; border-bottom: 1px solid #e3f4ec; vertical-align: middle; }
+      .x-table thead th { font-family: var(--x-head); font-weight: 700; font-size: 16px; line-height: 1.4; color: var(--x-ink-2); padding-block: var(--x-s3); }
+      .x-table tbody th { text-align: start; font-family: var(--x-head); font-weight: 700; font-size: 16px; line-height: 1.6; color: var(--x-deep); }
+      .x-table tbody tr:last-child > * { border-bottom: 0; }
+      .x-table tbody tr:hover > * { background: #f6fdf9; }
+      .x-table .x-hl { background: var(--x-mint); }
+      .x-table tbody tr:hover > .x-hl { background: #d1fae5; }
+      .x-table thead .x-hl { color: #fff; background-color: var(--x-deep); background-image: linear-gradient(160deg, var(--x-em-ink), var(--x-deep)); border-radius: var(--x-r-s) var(--x-r-s) 0 0; font-size: 19px; }
+      .x-table tbody tr:last-child .x-hl { border-radius: 0 0 var(--x-r-s) var(--x-r-s); }
+      .x-yes, .x-no { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
+      .x-yes { background: #d1fae5; color: var(--x-em-ink); }
+      .x-no { background: #fee2e2; color: var(--x-red); }
+      .x-yes svg, .x-no svg { width: 18px; height: 18px; }
+      .x-hl .x-yes { background: var(--x-em-ink); color: #fff; box-shadow: 0 6px 12px -4px rgba(5, 150, 105, .6); }
+      .x-thint { display: none; margin-top: var(--x-s1); text-align: center; font-size: 14px; color: var(--x-ink-2); }
+      @media (max-width: 680px) { .x-thint { display: block; } .x-tcard { padding: var(--x-s1); } }
+
+      /* chips */
+      .x-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; margin: 0; }
+      .x-chip {
+        display: inline-flex; align-items: center; gap: var(--x-s1); min-height: 44px; padding: var(--x-s1) var(--x-s2) var(--x-s1) 20px;
+        border-radius: 999px; background: #fff; border: 1px solid #a7f3d0; box-shadow: 0 4px 12px -6px rgba(6, 78, 59, .2);
+        font-family: var(--x-head); font-weight: 700; font-size: 16px; line-height: 1.4; color: var(--x-deep); transition: transform .2s var(--x-ease), border-color .2s, box-shadow .2s;
+      }
+      .x-chip:hover { transform: translateY(-2px); border-color: var(--x-em2); box-shadow: 0 10px 18px -8px rgba(6, 78, 59, .3); }
+      .x-chip svg { width: 20px; height: 20px; flex: none; color: var(--x-em-ink); }
+      .x-chip small { font-family: var(--x-body); font-weight: 400; font-size: 14px; color: var(--x-ink-2); }
+
+      /* faq */
+      .x-faq { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
+      .x-faq details { background: #fff; border-radius: var(--x-r); border: 1px solid var(--x-line); box-shadow: var(--x-shadow); transition: box-shadow .3s, border-color .3s; }
+      .x-faq details:hover { border-color: #a7f3d0; box-shadow: var(--x-shadow-hi); }
+      .x-faq details[open] { border-color: var(--x-em2); }
+      .x-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--x-s2); min-height: 56px; padding: var(--x-s2) var(--x-s3); font-family: var(--x-body); font-weight: 500; font-size: 18px; line-height: 1.5; color: var(--x-deep); border-radius: var(--x-r); }
+      .x-faq summary::-webkit-details-marker { display: none; }
+      .x-faq summary i { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--x-mint); color: var(--x-em-ink); transition: transform .3s var(--x-ease), background-color .3s, color .3s; }
+      .x-faq summary i svg { width: 18px; height: 18px; }
+      .x-faq details[open] summary i { transform: rotate(180deg); background: var(--x-em-ink); color: #fff; }
+      .x-faq details > p { padding: 0 var(--x-s3) var(--x-s3); color: var(--x-ink-2); }
+      .x-faq details > p b { font-family: var(--x-body); font-weight: 600; color: var(--x-em-ink); }
+      @media (max-width: 480px) { .x-faq summary { padding: var(--x-s2); font-size: 17px; } .x-faq details > p { padding: 0 var(--x-s2) var(--x-s2); } }
+
+      /* final cta */
+      .x-final { position: relative; overflow: hidden; margin-top: var(--x-s8); border-radius: var(--x-r); color: #fff; background-color: var(--x-deep); background-image: radial-gradient(circle at 15% 20%, rgba(253, 224, 71, .18), transparent 40%), linear-gradient(135deg, var(--x-deep) 0%, var(--x-em-ink) 100%); box-shadow: var(--x-shadow-hi); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--x-s4); padding: var(--x-s6) var(--x-s8); }
+      .x-final h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.3; }
+      .x-final h2 span { color: var(--x-gold); }
+      .x-final p { margin-top: var(--x-s1); color: #d1fae5; font-size: 17px; }
+      .x-final .x-btn { margin-top: var(--x-s3); }
+      .x-final img { width: 200px; height: auto; filter: drop-shadow(0 24px 28px rgba(0, 0, 0, .35)); }
+      @media (max-width: 760px) { .x-final { grid-template-columns: 1fr; text-align: center; padding: var(--x-s5) var(--x-s3); gap: var(--x-s2); } .x-final img { width: 150px; margin: 0 auto; grid-row: 1; } }
+
+      /* footer */
+      .x-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--x-s2); padding: var(--x-s4) var(--x-s1) var(--x-s2); border-top: 1px solid var(--x-line); margin-top: var(--x-s5); font-family: var(--x-body); font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--x-ink-2); }
+      .x-foot a { color: var(--x-em-ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+      .x-foot a:hover { text-decoration: underline; }
+      .x-foot__ver { background: #fff; border: 1px solid var(--x-line); border-radius: 999px; padding: 4px var(--x-s2); color: var(--x-deep); }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="x-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="x-cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></symbol>
+      <symbol id="x-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></symbol>
+      <symbol id="x-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/></symbol>
+      <symbol id="x-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="x-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.8 12l2.2 2.2 4.2-4.4"/></symbol>
+    </svg>
+
+    <div class="page" id="top">
+      <header class="x-header">
+        <a class="x-logo" href="#top" aria-label="کش‌بان، بازگشت به بالا">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#059669"/><path d="M8 10h2l2 9h9l2-6.5H11.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="23" r="1.6" fill="#FDE047"/><circle cx="20" cy="23" r="1.6" fill="#FDE047"/></svg>
+          <span>کش‌<b>بان</b></span>
+        </a>
+        <nav aria-label="بخش‌های صفحه" style="display:contents">
+          <ul class="x-menu">
+            <li><a href="#advantages">مزایا</a></li>
+            <li><a href="#features">امکانات</a></li>
+            <li><a href="#showcase">نمایش</a></li>
+            <li><a href="#compare">مقایسه</a></li>
+          </ul>
+        </nav>
+        <a class="x-btn x-btn--orange" href="https://www.zhaket.com/" target="_blank" rel="noopener">خرید از ژاکت</a>
+      </header>
+
+      <main class="main">
+        <section class="x-hero" aria-labelledby="x-title">
+          <img class="x-hero__bg" src="cashban-bg-3d.png" alt="" width="1456" height="720" />
+          <div class="x-hero__in">
+            <div>
+              <p class="x-hero__eyebrow"><i aria-hidden="true"></i>افزونه ووکامرس · نسخه ۱.۱.۰</p>
+              <h1 id="x-title"><span>کش‌</span><span class="x-gold">بان</span></h1>
+              <p class="x-hero__sub">افزونه سبد خرید و کش‌بک ووکامرس</p>
+              <p class="x-hero__line">سبد خرید کشویی بدون رفرش و کیف پول کش‌بک زمان‌دار، در یک پنل فارسی.</p>
+              <div class="x-hero__cta">
+                <a class="x-btn x-btn--orange" href="https://www.zhaket.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-cart"/></svg>خرید از ژاکت</a>
+                <a class="x-btn x-btn--ghost" href="#features">مشاهده امکانات<svg aria-hidden="true"><use href="#x-arrow"/></svg></a>
+              </div>
+            </div>
+            <div class="x-hero__art">
+              <img class="x-float" src="mascot.png" alt="کاراکتر سه‌بعدی سبد خرید کش‌بان" width="652" height="543" />
+            </div>
+          </div>
+        </section>
+
+        <section class="x-stats" aria-label="کش‌بان در یک نگاه">
+          <div class="x-stat x-reveal">
+            <span class="x-stat__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></svg></span>
+            <div><b>بدون رفرش</b><small>تغییر سبد در لحظه</small></div>
+          </div>
+          <div class="x-stat x-reveal">
+            <span class="x-stat__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 9v4l2.5 2M9 2h6"/></svg></span>
+            <div><b>کش‌بک زمان‌دار</b><small>بازگشت مشتری در مهلت</small></div>
+          </div>
+          <div class="x-stat x-reveal">
+            <span class="x-stat__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 15l6-6"/></svg></span>
+            <div><b>ابطال نسبی</b><small>منصفانه در مرجوعی</small></div>
+          </div>
+          <div class="x-stat x-reveal">
+            <span class="x-stat__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 9h6M7 13h10M7 17h4"/></svg></span>
+            <div><b>پنل فارسی</b><small>زیر منوی ووکامرس</small></div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="advantages" aria-labelledby="x-adv-title">
+          <div class="x-head x-reveal">
+            <span class="x-label">مزیت در برابر رقبا</span>
+            <h2 id="x-adv-title">دو کاری که افزونه‌های دیگر نمی‌کنند</h2>
+          </div>
+          <div class="x-adv">
+            <article class="x-card x-reveal">
+              <div class="x-adv__top">
+                <span class="x-adv__badge">مزیت 1</span>
+                <img class="x-float x-float--slow" src="i-wallet.png" alt="" width="500" height="583" loading="lazy" />
+              </div>
+              <h3>کش‌بک با تاریخ انقضا</h3>
+              <p>درصدی از هر سفارش تکمیل‌شده به کیف پول مشتری می‌رود و تا مهلتی که مدیر فروشگاه تعیین می‌کند قابل استفاده است.</p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#x-check"/></svg>مشتری را در بازه‌ای مشخص به خرید دوباره دعوت می‌کند.</li>
+              </ul>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-adv__top">
+                <span class="x-adv__badge">مزیت 2</span>
+                <img class="x-float" src="i-return.png" alt="" width="557" height="579" loading="lazy" />
+              </div>
+              <h3>ابطال نسبی کش‌بک در مرجوعی</h3>
+              <p>با لغو یا مرجوعی، اعتبار مصرف‌شده به کیف پول برمی‌گردد و کش‌بک فقط به نسبت اقلام مرجوعی باطل می‌شود.</p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#x-check"/></svg>اگر مشتری کش‌بک را خرج کرده باشد، فقط مانده خرج‌نشده باطل می‌شود.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="x-sec" id="features" aria-labelledby="x-feat-title">
+          <div class="x-head x-reveal">
+            <span class="x-label">امکانات</span>
+            <h2 id="x-feat-title">هرچه سبد و کیف پول فروشگاه لازم دارد</h2>
+          </div>
+          <div class="x-feats">
+            <article class="x-card x-reveal">
+              <div class="x-ficon"><img src="i-drawer.png" alt="" width="612" height="482" loading="lazy" /></div>
+              <h3>کشوی سبد خرید بدون رفرش</h3>
+              <p>افزودن، حذف و تغییر تعداد با ای‌جکس؛ پس از بارگذاری صفحه با سبد واقعی همگام می‌شود، پس با افزونه‌های کش صفحه کار می‌کند.</p>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-ficon"><img src="i-truck.png" alt="" width="679" height="491" loading="lazy" /></div>
+              <h3>نوار پیشرفت ارسال رایگان</h3>
+              <p>مبلغ باقی‌مانده را از روش ارسال رایگان خود ووکامرس می‌خواند، بدون هیچ تنظیم اضافه.</p>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-ficon"><img src="i-gift.png" alt="" width="479" height="545" loading="lazy" /></div>
+              <h3>پیشنهاد محصولات مکمل</h3>
+              <p>0 تا 4 محصول مکمل (کراس‌سل) اقلام سبد، هرکدام با دکمه افزودن سریع داخل کشو.</p>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-ficon"><span class="x-badge3d x-badge3d--orange" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2.5 9h19M12 9v11M12 9c-1.5-3-5-4.5-5.5-2S10 9 12 9zm0 0c1.5-3 5-4.5 5.5-2S14 9 12 9z"/></svg></span></div>
+              <h3>نمایش «هدیه این خرید»</h3>
+              <p>مبلغ کش‌بک سفارش، پیش از پرداخت در سبد و تسویه‌حساب نشان داده می‌شود.</p>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-ficon"><span class="x-badge3d" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span></div>
+              <h3>مدیریت لغو و مرجوعی</h3>
+              <p>بازگشت خودکار اعتبار و ابطال نسبی کش‌بک.</p>
+            </article>
+            <article class="x-card x-reveal">
+              <div class="x-ficon"><img src="i-bell.png" alt="" width="444" height="529" loading="lazy" /></div>
+              <h3>یادآوری سبد رهاشده</h3>
+              <p>فقط با رضایت صریح مشتری، به وبهوک <span class="x-latin">HTTPS</span> شما ارسال می‌شود (پنل پیامک، <span class="x-latin">n8n</span>، <span class="x-latin">Zapier</span> یا سرور خودتان).</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="x-sec" id="showcase" aria-labelledby="x-show-title">
+          <div class="x-head x-reveal">
+            <span class="x-label">نمایش</span>
+            <h2 id="x-show-title">کش‌بان را در عمل ببینید</h2>
+          </div>
+          <div class="x-shots">
+            <figure class="x-shot x-shot--wide x-reveal">
+              <div class="x-browser">
+                <div class="x-browser__bar" aria-hidden="true"><span class="x-browser__dots"><i></i><i></i><i></i></span><span class="x-browser__url"><svg><use href="#x-shield"/></svg>yourshop.ir/shop</span></div>
+                <img src="drawer-desktop.png" alt="کشوی سبد خرید کش‌بان باز در کنار صفحه فروشگاه" width="2049" height="1290" loading="lazy" />
+              </div>
+              <figcaption>کشوی سبد خرید در فروشگاه</figcaption>
+            </figure>
+            <figure class="x-shot x-shot--phone x-reveal">
+              <div class="x-phone"><img src="drawer-mobile.png" alt="کشوی سبد خرید در نمای موبایل" width="975" height="2110" loading="lazy" /></div>
+              <figcaption>نمای موبایل</figcaption>
+            </figure>
+            <figure class="x-shot x-shot--half x-reveal">
+              <div class="x-browser">
+                <div class="x-browser__bar" aria-hidden="true"><span class="x-browser__dots"><i></i><i></i><i></i></span><span class="x-browser__url"><svg><use href="#x-shield"/></svg>yourshop.ir/my-account</span></div>
+                <img src="c_wallet.png" alt="جدول تاریخچه تراکنش‌های کیف پول در حساب کاربری مشتری" width="906" height="792" loading="lazy" />
+              </div>
+              <figcaption>تاریخچه کیف پول در حساب کاربری</figcaption>
+            </figure>
+            <figure class="x-shot x-shot--half x-reveal">
+              <div class="x-browser">
+                <div class="x-browser__bar" aria-hidden="true"><span class="x-browser__dots"><i></i><i></i><i></i></span><span class="x-browser__url"><svg><use href="#x-shield"/></svg>yourshop.ir/wp-admin</span></div>
+                <img src="admin-right.png" alt="پنل تنظیمات فارسی کش‌بان در پیشخوان وردپرس" width="720" height="630" loading="lazy" />
+              </div>
+              <figcaption>پنل تنظیمات فارسی، زیر منوی ووکامرس</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="x-sec" id="compare" aria-labelledby="x-cmp-title">
+          <div class="x-head x-reveal">
+            <span class="x-label">مقایسه</span>
+            <h2 id="x-cmp-title">یک افزونه به‌جای دو افزونه ناقص</h2>
+          </div>
+          <div class="x-tcard x-reveal">
+            <div class="x-tscroll" tabindex="0" role="region" aria-label="جدول مقایسه، قابل پیمایش افقی">
+              <table class="x-table">
+                <thead>
+                  <tr>
+                    <th scope="col" style="text-align:start">امکان</th>
+                    <th scope="col" class="x-hl">کش‌بان</th>
+                    <th scope="col">سبد کشویی معمولی</th>
+                    <th scope="col">کیف پول معمولی</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">سبد خرید کشویی ای‌جکسی</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td></tr>
+                  <tr><th scope="row">نوار ارسال رایگان خودکار</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td></tr>
+                  <tr><th scope="row">کش‌بک با تاریخ انقضا</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td><td><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td></tr>
+                  <tr><th scope="row">ابطال نسبی کش‌بک در مرجوعی</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td></tr>
+                  <tr><th scope="row">نمایش «هدیه این خرید»</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td></tr>
+                  <tr><th scope="row">یادآوری سبد با رضایت مشتری</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td></tr>
+                  <tr><th scope="row">تاریخچه تراکنش کیف پول</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td><td><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td></tr>
+                  <tr><th scope="row">همه در یک افزونه فارسی</th><td class="x-hl"><span class="x-yes" role="img" aria-label="دارد"><svg aria-hidden="true"><use href="#x-check"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td><td><span class="x-no" role="img" aria-label="ندارد"><svg aria-hidden="true"><use href="#x-cross"/></svg></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="x-thint">برای دیدن همه ستون‌ها جدول را افقی بکشید.</p>
+          </div>
+        </section>
+
+        <section class="x-sec" id="compat" aria-labelledby="x-compat-title">
+          <div class="x-head x-reveal">
+            <span class="x-label">سازگاری و نیازمندی‌ها</span>
+            <h2 id="x-compat-title">با ابزارهای رایج فروشگاه شما سازگار است</h2>
+          </div>
+          <ul class="x-chips x-reveal">
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg>وردپرس 6.2 به بالا</li>
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg>ووکامرس 7.5 به بالا <small>(آزموده تا 11.3)</small></li>
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg><span class="x-latin">PHP 7.4</span> به بالا</li>
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg><span class="x-latin">HPOS</span></li>
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg>تسویه‌حساب بلوکی</li>
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg>ووکامرس فارسی</li>
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg><span class="x-latin">WP Super Cache</span></li>
+            <li class="x-chip"><svg aria-hidden="true"><use href="#x-check"/></svg><span class="x-latin">Yoast SEO</span></li>
+          </ul>
+        </section>
+
+        <section class="x-sec" id="faq" aria-labelledby="x-faq-title">
+          <div class="x-head x-reveal">
+            <span class="x-label">پرسش‌های پرتکرار</span>
+            <h2 id="x-faq-title">پیش از خرید بدانید</h2>
+          </div>
+          <div class="x-faq">
+            <details class="x-reveal">
+              <summary>با افزونه‌های کش صفحه کار می‌کند؟<i aria-hidden="true"><svg><use href="#x-chev"/></svg></i></summary>
+              <p><b>بله.</b> کشوی سبد پس از بارگذاری صفحه با سبد واقعی ووکامرس همگام می‌شود، پس صفحه کش‌شده هم سبد درست را نشان می‌دهد.</p>
+            </details>
+            <details class="x-reveal">
+              <summary>به افزونه کیف پول جداگانه نیاز دارد؟<i aria-hidden="true"><svg><use href="#x-chev"/></svg></i></summary>
+              <p><b>نه.</b> کیف پول، کش‌بک و تاریخچه تراکنش‌ها داخل خود کش‌بان است.</p>
+            </details>
+            <details class="x-reveal">
+              <summary>از <span class="x-latin">HPOS</span> پشتیبانی می‌کند؟<i aria-hidden="true"><svg><use href="#x-chev"/></svg></i></summary>
+              <p><b>بله.</b> با ذخیره‌سازی سفارش با کارایی بالای ووکامرس سازگار است.</p>
+            </details>
+            <details class="x-reveal">
+              <summary>کش‌بک می‌تواند منقضی شود؟<i aria-hidden="true"><svg><use href="#x-chev"/></svg></i></summary>
+              <p><b>بله.</b> مدیر فروشگاه تعداد روزهای اعتبار کش‌بک را تعیین می‌کند.</p>
+            </details>
+            <details class="x-reveal">
+              <summary>یادآوری سبد خودش پیامک می‌فرستد؟<i aria-hidden="true"><svg><use href="#x-chev"/></svg></i></summary>
+              <p><b>نه.</b> یادآوری به وبهوک شما ارسال می‌شود و پنل پیامک یا ابزار خودکارسازی شما پیام را می‌فرستد.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="x-final x-reveal" aria-labelledby="x-final-title">
+          <div>
+            <h2 id="x-final-title">کش‌بان؛ <span>خرید بیشتر، مشتری وفادارتر</span></h2>
+            <p>سبد کشویی و کیف پول کش‌بک، در یک افزونه فارسی.</p>
+            <a class="x-btn x-btn--orange" href="https://www.zhaket.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-cart"/></svg>خرید از ژاکت</a>
+          </div>
+          <img class="x-float x-float--slow" src="mascot.png" alt="" width="652" height="543" loading="lazy" />
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <p>© Cashban Studio</p>
+        <a href="#top">بازگشت به بالا</a>
+        <p class="x-foot__ver">نسخه ۱.۱.۰</p>
+      </footer>
+    </div>
+    <script src="cashban.js"></script>
+    <script>
+      (function () {
+        if (!document.documentElement.classList.contains("x-js")) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        document.querySelectorAll(".x-reveal").forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>
