@@ -12,21 +12,26 @@
       }
     </script>
     <style>
-      @font-face { font-family: "Peyda"; src: url("PeydaWeb-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
-      @font-face { font-family: "Peyda"; src: url("PeydaWeb-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
-      @font-face { font-family: "Peyda"; src: url("PeydaWeb-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-      @font-face { font-family: "Dana"; src: url("DanaFaNum-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-      @font-face { font-family: "Dana"; src: url("DanaFaNum-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-      @font-face { font-family: "Dana"; src: url("DanaFaNum-DemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 
+
+
+
+
+
+      @font-face { font-family: "IRANSansX"; src: url("iransansx-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "IRANSansX"; src: url("iransansx-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: "IRANSansX"; src: url("iransansx-demibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+      @font-face { font-family: "IRANSansX"; src: url("iransansx-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: "IRANSansX"; src: url("iransansx-extrabold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+      @font-face { font-family: "IRANSansX"; src: url("iransansx-extrablack.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
       :root {
         --x-em: #059669; --x-em2: #10b981; --x-em-ink: #047857; --x-deep: #064e3b; --x-mint: #ecfdf5;
         --x-orange: #ea580c; --x-orange-ink: #c2410c; --x-orange-hover: #9a3412; --x-gold: #fde047;
         --x-ink: #064e3b; --x-ink-2: #36584e; --x-line: #cdeee0; --x-red: #b91c1c;
         --x-s1: 8px; --x-s2: 16px; --x-s3: 24px; --x-s4: 32px; --x-s5: 40px; --x-s6: 48px; --x-s8: 64px; --x-s10: 80px;
         --x-r: 24px; --x-r-s: 16px;
-        --x-head: "Peyda", system-ui, sans-serif;
-        --x-body: "Dana", system-ui, sans-serif;
+        --x-head: "IRANSansX", system-ui, sans-serif;
+        --x-body: "IRANSansX", system-ui, sans-serif;
         --x-shadow: 0 1px 2px rgba(6, 78, 59, .06), 0 8px 24px rgba(6, 78, 59, .08), 0 24px 48px -24px rgba(6, 78, 59, .18);
         --x-shadow-hi: 0 2px 4px rgba(6, 78, 59, .08), 0 16px 32px rgba(6, 78, 59, .12), 0 32px 64px -24px rgba(6, 78, 59, .28);
         --x-ease: cubic-bezier(.2, .8, .2, 1);
@@ -266,7 +271,8 @@
       .x-foot a { color: var(--x-em-ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
       .x-foot a:hover { text-decoration: underline; }
       .x-foot__ver { background: #fff; border: 1px solid var(--x-line); border-radius: 999px; padding: 4px var(--x-s2); color: var(--x-deep); }
-    </style>
+          .x-cart { border-radius: 24px; box-shadow: 0 18px 40px rgba(6,78,59,.25); object-fit: cover; }
+</style>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -310,7 +316,7 @@
               </div>
             </div>
             <div class="x-hero__art">
-              <img class="x-float" src="mascot.png" alt="کاراکتر سه‌بعدی سبد خرید کش‌بان" width="652" height="543" />
+              <img class="x-float x-cart" src="cart.jpg" alt="سبد خرید سه‌بعدی کش‌بان" width="879" height="642" />
             </div>
           </div>
         </section>
@@ -343,7 +349,7 @@
             <article class="x-card x-reveal">
               <div class="x-adv__top">
                 <span class="x-adv__badge">مزیت ۱</span>
-                <img class="x-float x-float--slow" src="i-wallet.png" alt="" width="500" height="583" loading="lazy" />
+                <img class="x-float x-float--slow" src="i-wallet.png" alt="" width="558" height="560" loading="lazy" />
               </div>
               <h3>کش‌بک با تاریخ انقضا</h3>
               <p>درصدی از هر سفارش تکمیل‌شده به کیف پول مشتری می‌رود و تا مهلتی که مدیر فروشگاه تعیین می‌کند قابل استفاده است.</p>
@@ -354,7 +360,7 @@
             <article class="x-card x-reveal">
               <div class="x-adv__top">
                 <span class="x-adv__badge">مزیت ۲</span>
-                <img class="x-float" src="i-return.png" alt="" width="557" height="579" loading="lazy" />
+                <img class="x-float" src="i-return.png" alt="" width="560" height="543" loading="lazy" />
               </div>
               <h3>ابطال نسبی کش‌بک در مرجوعی</h3>
               <p>با لغو یا مرجوعی، اعتبار مصرف‌شده به کیف پول برمی‌گردد و کش‌بک فقط به نسبت اقلام مرجوعی باطل می‌شود.</p>
@@ -372,17 +378,17 @@
           </div>
           <div class="x-feats">
             <article class="x-card x-reveal">
-              <div class="x-ficon"><img src="i-drawer.png" alt="" width="612" height="482" loading="lazy" /></div>
+              <div class="x-ficon"><img src="i-drawer.png" alt="" width="491" height="560" loading="lazy" /></div>
               <h3>کشوی سبد خرید بدون رفرش</h3>
               <p>افزودن، حذف و تغییر تعداد با ای‌جکس؛ پس از بارگذاری صفحه با سبد واقعی همگام می‌شود، پس با افزونه‌های کش صفحه کار می‌کند.</p>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-ficon"><img src="i-truck.png" alt="" width="679" height="491" loading="lazy" /></div>
+              <div class="x-ficon"><img src="i-truck.png" alt="" width="560" height="416" loading="lazy" /></div>
               <h3>نوار پیشرفت ارسال رایگان</h3>
               <p>مبلغ باقی‌مانده را از روش ارسال رایگان خود ووکامرس می‌خواند، بدون هیچ تنظیم اضافه.</p>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-ficon"><img src="i-gift.png" alt="" width="479" height="545" loading="lazy" /></div>
+              <div class="x-ficon"><img src="i-gift.png" alt="" width="520" height="560" loading="lazy" /></div>
               <h3>پیشنهاد محصولات مکمل</h3>
               <p>۰ تا ۴ محصول مکمل (کراس‌سل) اقلام سبد، هرکدام با دکمه افزودن سریع داخل کشو.</p>
             </article>
@@ -397,7 +403,7 @@
               <p>بازگشت خودکار اعتبار و ابطال نسبی کش‌بک.</p>
             </article>
             <article class="x-card x-reveal">
-              <div class="x-ficon"><img src="i-bell.png" alt="" width="444" height="529" loading="lazy" /></div>
+              <div class="x-ficon"><img src="i-bell.png" alt="" width="511" height="560" loading="lazy" /></div>
               <h3>یادآوری سبد رهاشده</h3>
               <p>فقط با رضایت صریح مشتری، به وبهوک <span class="x-latin">HTTPS</span> شما ارسال می‌شود (پنل پیامک، <span class="x-latin">n۸n</span>، <span class="x-latin">Zapier</span> یا سرور خودتان).</p>
             </article>
@@ -522,7 +528,7 @@
             <p>سبد کشویی و کیف پول کش‌بک، در یک افزونه فارسی.</p>
             <a class="x-btn x-btn--orange" href="https://www.zhaket.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-cart"/></svg>خرید از ژاکت</a>
           </div>
-          <img class="x-float x-float--slow" src="mascot.png" alt="" width="652" height="543" loading="lazy" />
+          <img class="x-float x-float--slow x-cart" src="cart.jpg" alt="" width="879" height="642" loading="lazy" />
         </section>
       </main>
 
